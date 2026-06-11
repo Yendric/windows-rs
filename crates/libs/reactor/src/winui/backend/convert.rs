@@ -147,6 +147,16 @@ pub(super) fn to_xaml_scroll_visibility(v: ScrollBarVisibility) -> Xaml::ScrollB
     }
 }
 
+pub(super) fn to_xaml_text_alignment(v: TextAlignment) -> Xaml::TextAlignment {
+    match v {
+        TextAlignment::Center => Xaml::TextAlignment::Center,
+        TextAlignment::Left => Xaml::TextAlignment::Left,
+        TextAlignment::Right => Xaml::TextAlignment::Right,
+        TextAlignment::Justify => Xaml::TextAlignment::Justify,
+        TextAlignment::DetectFromContent => Xaml::TextAlignment::DetectFromContent,
+    }
+}
+
 pub(super) fn to_xaml_gridlength(v: GridLength) -> windows_core::Result<Xaml::GridLength> {
     use Xaml::GridUnitType;
     match v {

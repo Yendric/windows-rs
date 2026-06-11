@@ -804,6 +804,9 @@ impl Backend for WinUIBackend {
                     };
                     tb.put_TextWrapping(mode)
                 }
+                (Prop::TextAlignment, PropValue::TextAlignment(v), Handle::TextBlock(tb)) => {
+                    tb.put_TextAlignment(to_xaml_text_alignment(*v))
+                }
                 (Prop::TextWrappingWrap, PropValue::Bool(v), Handle::RichTextBlock(tb)) => {
                     let mode = if *v {
                         Xaml::TextWrapping::Wrap

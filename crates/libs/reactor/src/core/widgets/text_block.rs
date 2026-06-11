@@ -1,5 +1,15 @@
 use super::*;
 
+/// Text alignment for wrapped [`TextBlock`] content.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum TextAlignment {
+    Center,
+    Left,
+    Right,
+    Justify,
+    DetectFromContent,
+}
+
 #[derive(Clone, Default, Debug, PartialEq)]
 pub struct TextBlock {
     pub key: Option<String>,
@@ -7,6 +17,7 @@ pub struct TextBlock {
     pub content: String,
     pub font_size: Option<f64>,
     pub font_weight: Option<u16>,
+    pub text_alignment: Option<TextAlignment>,
     pub wrap_text: bool,
     pub is_text_selection_enabled: bool,
 }
@@ -32,6 +43,12 @@ impl Widget for TextBlock {
         }
         if let Some(fw) = self.font_weight {
             out.push(Binding::Prop(Prop::FontWeight, PropValue::U16(fw)));
+        }
+        if let Some(alignment) = self.text_alignment {
+            out.push(Binding::Prop(
+                Prop::TextAlignment,
+                PropValue::TextAlignment(alignment),
+            ));
         }
         if self.wrap_text {
             out.push(Binding::Prop(Prop::TextWrappingWrap, PropValue::Bool(true)));
@@ -64,6 +81,11 @@ impl TextBlock {
 
     pub fn font_size(mut self, v: f64) -> Self {
         self.font_size = Some(v);
+        self
+    }
+
+    pub fn text_alignment(mut self, value: TextAlignment) -> Self {
+        self.text_alignment = Some(value);
         self
     }
 

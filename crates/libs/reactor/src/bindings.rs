@@ -13803,6 +13803,22 @@ impl IScrollView {
             .ok()
         }
     }
+    pub fn ScrollTo(
+        &self,
+        horizontaloffset: f64,
+        verticaloffset: f64,
+    ) -> windows_core::Result<i32> {
+        unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(self).ScrollTo)(
+                windows_core::Interface::as_raw(self),
+                horizontaloffset,
+                verticaloffset,
+                &mut result__,
+            )
+            .map(|| result__)
+        }
+    }
 }
 #[repr(C)]
 #[doc(hidden)]
@@ -13870,7 +13886,12 @@ pub struct IScrollView_Vtbl {
     put_VerticalAnchorRatio: usize,
     RegisterAnchorCandidate: usize,
     UnregisterAnchorCandidate: usize,
-    ScrollTo: usize,
+    pub ScrollTo: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        f64,
+        f64,
+        *mut i32,
+    ) -> windows_core::HRESULT,
     ScrollToWithOptions: usize,
     ScrollBy: usize,
     ScrollByWithOptions: usize,
@@ -15980,6 +16001,15 @@ impl ITextBlock {
             .ok()
         }
     }
+    pub fn put_TextAlignment(&self, value: TextAlignment) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).put_TextAlignment)(
+                windows_core::Interface::as_raw(self),
+                value,
+            )
+            .ok()
+        }
+    }
     pub fn get_Text(&self) -> windows_core::Result<String> {
         unsafe {
             let mut result__ = core::mem::zeroed();
@@ -16044,7 +16074,8 @@ pub struct ITextBlock_Vtbl {
     get_TextTrimming: usize,
     put_TextTrimming: usize,
     get_TextAlignment: usize,
-    put_TextAlignment: usize,
+    pub put_TextAlignment:
+        unsafe extern "system" fn(*mut core::ffi::c_void, TextAlignment) -> windows_core::HRESULT,
     pub get_Text: unsafe extern "system" fn(
         *mut core::ffi::c_void,
         *mut *mut core::ffi::c_void,
@@ -25357,6 +25388,25 @@ impl windows_core::TypeKind for TextWrapping {
 impl windows_core::RuntimeType for TextWrapping {
     const SIGNATURE: windows_core::imp::ConstBuffer =
         windows_core::imp::ConstBuffer::from_slice(b"enum(Microsoft.UI.Xaml.TextWrapping;i4)");
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct TextAlignment(pub i32);
+impl TextAlignment {
+    pub const Center: Self = Self(0i32);
+    pub const Left: Self = Self(1i32);
+    pub const Start: Self = Self(1i32);
+    pub const End: Self = Self(2i32);
+    pub const Right: Self = Self(2i32);
+    pub const Justify: Self = Self(3i32);
+    pub const DetectFromContent: Self = Self(4i32);
+}
+impl windows_core::TypeKind for TextAlignment {
+    type TypeKind = windows_core::CopyType;
+}
+impl windows_core::RuntimeType for TextAlignment {
+    const SIGNATURE: windows_core::imp::ConstBuffer =
+        windows_core::imp::ConstBuffer::from_slice(b"enum(Microsoft.UI.Xaml.TextAlignment;i4)");
 }
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

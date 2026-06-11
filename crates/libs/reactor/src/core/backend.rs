@@ -102,6 +102,7 @@ pub enum Prop {
     FontSize,
     FontWeight,
     FontFamily,
+    TextAlignment,
     ButtonContent,
     IsEnabled,
     Orientation,
@@ -340,6 +341,7 @@ pub enum PropValue {
     U16(u16),
     Bool(bool),
     Thickness(Thickness),
+    TextAlignment(TextAlignment),
     HAlign(HorizontalAlignment),
     VAlign(VerticalAlignment),
     Vertical(bool),
@@ -1194,4 +1196,5 @@ impl Backend for RecordingBackend {
             tooltip: tooltip.cloned(),
         });
     }
+
 }

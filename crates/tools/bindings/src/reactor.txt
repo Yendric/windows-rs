@@ -173,7 +173,7 @@ Microsoft.UI.Xaml.Controls.IRatingControl::{put_Value, get_Value, put_MaxRating,
 Microsoft.UI.Xaml.Controls.IRichEditBox::{get_Document, put_PlaceholderText, put_Header, put_IsReadOnly, add_TextChanged}
 Microsoft.UI.Xaml.Controls.IRichTextBlock::{put_FontSize, put_FontFamily, put_IsTextSelectionEnabled, put_TextWrapping, put_Foreground, get_Blocks}
 Microsoft.UI.Xaml.Controls.IRowDefinition::{put_Height}
-Microsoft.UI.Xaml.Controls.IScrollView::{put_Content, put_HorizontalScrollBarVisibility, put_VerticalScrollBarVisibility}
+Microsoft.UI.Xaml.Controls.IScrollView::{put_Content, put_HorizontalScrollBarVisibility, put_VerticalScrollBarVisibility, ScrollTo}
 Microsoft.UI.Xaml.Controls.IScrollViewer::{put_HorizontalScrollBarVisibility, put_VerticalScrollBarVisibility}
 Microsoft.UI.Xaml.Controls.ISelectorBar::{get_Items, get_SelectedItem, add_SelectionChanged}
 Microsoft.UI.Xaml.Controls.ISelectorBarItem::{put_Text, get_Text, put_Icon}
@@ -188,7 +188,7 @@ Microsoft.UI.Xaml.Controls.ITabViewTabCloseRequestedEventArgs::{get_Tab}
 Microsoft.UI.Xaml.Controls.ITeachingTip::{put_Title, put_Subtitle, put_IsOpen, put_IsLightDismissEnabled, put_PreferredPlacement, put_ActionButtonContent, put_CloseButtonContent, add_Closed, add_ActionButtonClick}
 Microsoft.UI.Xaml.Controls.ItemCollection
 Microsoft.UI.Xaml.Controls.ItemsControl
-Microsoft.UI.Xaml.Controls.ITextBlock::{put_Text, get_Text, put_FontSize, put_FontWeight, put_FontFamily, put_Foreground, put_TextWrapping, put_IsTextSelectionEnabled}
+Microsoft.UI.Xaml.Controls.ITextBlock::{put_Text, get_Text, put_FontSize, put_FontWeight, put_FontFamily, put_Foreground, put_TextWrapping, put_TextAlignment, put_IsTextSelectionEnabled}
 Microsoft.UI.Xaml.Controls.ITextBox::{get_Text, put_Text, put_PlaceholderText, put_Header, put_AcceptsReturn, put_TextWrapping, add_TextChanged}
 Microsoft.UI.Xaml.Controls.ITimePicker::{put_Header, put_ClockIdentifier, put_MinuteIncrement, add_SelectedTimeChanged}
 Microsoft.UI.Xaml.Controls.ITimePickerSelectedValueChangedEventArgs::{get_NewTime}
@@ -359,6 +359,7 @@ Microsoft.UI.Xaml.SizeChangedEventArgs
 Microsoft.UI.Xaml.SizeChangedEventHandler
 Microsoft.UI.Xaml.Style::{CreateInstance}
 Microsoft.UI.Xaml.TextWrapping
+Microsoft.UI.Xaml.TextAlignment
 Microsoft.UI.Xaml.Thickness
 Microsoft.UI.Xaml.TriggerBase
 Microsoft.UI.Xaml.UIElement
