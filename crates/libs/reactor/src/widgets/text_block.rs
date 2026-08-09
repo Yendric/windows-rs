@@ -8,6 +8,7 @@ pub struct TextBlock {
     pub font_size: Option<f64>,
     pub font_weight: Option<u16>,
     pub max_lines: Option<i32>,
+    pub text_alignment: Option<TextAlignment>,
     pub text_trimming: Option<TextTrimming>,
     pub text_wrapping: TextWrapping,
     pub is_text_selection_enabled: bool,
@@ -33,6 +34,9 @@ impl Widget for TextBlock {
         }
         if let Some(v) = self.max_lines {
             out.push(Binding::Prop(Prop::MaxLines, PropValue::I32(v)));
+        }
+        if let Some(v) = self.text_alignment {
+            out.push(Binding::Prop(Prop::TextAlignment, PropValue::I32(v.0)));
         }
         if let Some(v) = self.text_trimming {
             out.push(Binding::Prop(
@@ -72,6 +76,11 @@ impl TextBlock {
 
     pub fn max_lines(mut self, value: i32) -> Self {
         self.max_lines = Some(value);
+        self
+    }
+
+    pub fn text_alignment(mut self, value: TextAlignment) -> Self {
+        self.text_alignment = Some(value);
         self
     }
 

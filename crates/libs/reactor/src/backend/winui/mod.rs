@@ -1302,6 +1302,12 @@ impl Backend for WinUIBackend {
                     text.SetMaxLines(*v)
                 }
                 (Prop::MaxLines, PropValue::Unset, Handle::TextBlock(text)) => text.SetMaxLines(0),
+                (Prop::TextAlignment, PropValue::I32(v), Handle::TextBlock(text)) => {
+                    text.SetTextAlignment(TextAlignment(*v))
+                }
+                (Prop::TextAlignment, PropValue::Unset, Handle::TextBlock(text)) => {
+                    text.SetTextAlignment(TextAlignment::Left)
+                }
                 (Prop::TextTrimming, PropValue::I32(v), Handle::TextBlock(text)) => {
                     text.SetTextTrimming(TextTrimming(*v))
                 }
