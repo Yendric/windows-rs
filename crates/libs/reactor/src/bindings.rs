@@ -12932,6 +12932,22 @@ impl IScrollView {
             .ok()
         }
     }
+    pub(crate) fn ScrollTo(
+        &self,
+        horizontaloffset: f64,
+        verticaloffset: f64,
+    ) -> windows_core::Result<i32> {
+        unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(self).ScrollTo)(
+                windows_core::Interface::as_raw(self),
+                horizontaloffset,
+                verticaloffset,
+                &mut result__,
+            )
+            .map(|| result__)
+        }
+    }
 }
 #[repr(C)]
 pub struct IScrollView_Vtbl {
@@ -12963,6 +12979,46 @@ pub struct IScrollView_Vtbl {
     pub SetVerticalScrollBarVisibility: unsafe extern "system" fn(
         *mut core::ffi::c_void,
         ScrollingScrollBarVisibility,
+    ) -> windows_core::HRESULT,
+    ContentOrientation: usize,
+    SetContentOrientation: usize,
+    HorizontalScrollChainMode: usize,
+    SetHorizontalScrollChainMode: usize,
+    VerticalScrollChainMode: usize,
+    SetVerticalScrollChainMode: usize,
+    HorizontalScrollRailMode: usize,
+    SetHorizontalScrollRailMode: usize,
+    VerticalScrollRailMode: usize,
+    SetVerticalScrollRailMode: usize,
+    HorizontalScrollMode: usize,
+    SetHorizontalScrollMode: usize,
+    VerticalScrollMode: usize,
+    SetVerticalScrollMode: usize,
+    ComputedHorizontalScrollBarVisibility: usize,
+    ComputedVerticalScrollBarVisibility: usize,
+    ComputedHorizontalScrollMode: usize,
+    ComputedVerticalScrollMode: usize,
+    ZoomChainMode: usize,
+    SetZoomChainMode: usize,
+    ZoomMode: usize,
+    SetZoomMode: usize,
+    IgnoredInputKinds: usize,
+    SetIgnoredInputKinds: usize,
+    MinZoomFactor: usize,
+    SetMinZoomFactor: usize,
+    MaxZoomFactor: usize,
+    SetMaxZoomFactor: usize,
+    HorizontalAnchorRatio: usize,
+    SetHorizontalAnchorRatio: usize,
+    VerticalAnchorRatio: usize,
+    SetVerticalAnchorRatio: usize,
+    RegisterAnchorCandidate: usize,
+    UnregisterAnchorCandidate: usize,
+    pub ScrollTo: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        f64,
+        f64,
+        *mut i32,
     ) -> windows_core::HRESULT,
 }
 windows_core::imp::define_interface!(

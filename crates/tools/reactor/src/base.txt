@@ -121,7 +121,7 @@ Microsoft::UI::Xaml::Controls::IRatingControl::{get_Value, ValueChanged}
 Microsoft::UI::Xaml::Controls::IRichEditBox::{get_Document, TextChanged}
 Microsoft::UI::Xaml::Controls::IRichTextBlock::{put_FontSize, put_FontFamily, put_IsTextSelectionEnabled, put_TextWrapping, put_Foreground, put_Padding, get_Blocks}
 Microsoft::UI::Xaml::Controls::IRowDefinition::put_Height
-Microsoft::UI::Xaml::Controls::IScrollView::put_Content
+Microsoft::UI::Xaml::Controls::IScrollView::{put_Content, ScrollTo}
 Microsoft::UI::Xaml::Controls::ISelectorBar::{get_Items, get_SelectedItem, SelectionChanged}
 Microsoft::UI::Xaml::Controls::ISelectorBarItem::{put_Text, get_Text, put_Icon}
 Microsoft::UI::Xaml::Controls::ISlider::put_StepFrequency
